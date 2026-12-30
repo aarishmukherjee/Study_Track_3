@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Track | Your Student Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="#">Study<span>Track</span><b>.</b></a>
+    <p class="nav-label">MENU</p>
+    <a class="nav-link active" href="#dashboard">▦ Dashboard</a>
+    <a class="nav-link" href="#assignments">▤ Assignments</a>
+    <a class="nav-link" href="#focus">◷ Focus Timer</a>
+    <a class="nav-link" href="#settings">⚙ Settings</a>
+    <div class="sidebar-bottom">
+      <div class="mini-card">
+        <span>✦</span>
+        <strong>Keep going!</strong>
+        <p>Every small step counts.</p>
+      </div>
+      <button class="sign-in" id="signInBtn">Sign In</button>
+    </div>
+  </aside>
+
+  <main id="dashboard">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL STUDY SPACE</p>
+        <h1 id="greeting">Welcome back! 👋</h1>
+        <p class="subtext">Ready to make today count?</p>
+      </div>
+      <div class="date-pill" id="today"></div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="hero-tag">YOUR DAY, YOUR PACE ✦</span>
+        <h2>Small steps.<br><span>Big progress.</span></h2>
+        <p>Stay organized, stay focused, and make every study session count.</p>
+        <a href="#assignments" class="hero-button">View my assignments →</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-circle">✦</div>
+        <div class="art-card">
+          <span>YOUR NEXT GOAL</span>
+          <strong>You've got this.</strong>
+          <div class="art-line"><i></i></div>
+          <small>One task at a time.</small>
+        </div>
+        <div class="art-star">✳</div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card blue">
+        <span class="stat-icon">▤</span>
+        <p>Total assignments</p>
+        <strong id="totalCount">0</strong>
+        <small>On your list</small>
+      </article>
+      <article class="stat-card red">
+        <span class="stat-icon">◷</span>
+        <p>Due soon</p>
+        <strong id="dueCount">0</strong>
+        <small>Coming up</small>
+      </article>
+      <article class="stat-card mint">
+        <span class="stat-icon">✓</span>
+        <p>Completed</p>
+        <strong id="doneCount">0</strong>
+        <small>Look at you go!</small>
+      </article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel assignments" id="assignments">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">STAY ON TRACK</p>
+            <h2>My assignments</h2>
+          </div>
+          <span class="count-pill" id="taskCount">0 tasks</span>
+        </div>
+
+        <form id="assignmentForm" class="assignment-form">
+          <input id="taskInput" type="text" placeholder="What do you need to do?" required>
+          <div class="form-row">
+            <select id="subjectInput" required>
+              <option value="">Choose subject</option>
+              <option>Math</option>
+              <option>Science</option>
+              <option>English</option>
+              <option>Social Studies</option>
+              <option>Other</option>
+            </select>
+            <input id="dueInput" type="date" required>
+            <select id="priorityInput">
+              <option value="Normal">Normal</option>
+              <option value="High">High priority</option>
+              <option value="Low">Low priority</option>
+            </select>
+            <button class="add-button" type="submit">+ Add</button>
+          </div>
+        </form>
+
+        <div class="task-list" id="taskList">
+          <div class="empty-state">
+            <span>✦</span>
+            <strong>Your workspace is clear!</strong>
+            <p>Add an assignment to get started.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="right-column">
+        <section class="panel progress-panel">
+          <p class="eyebrow">YOUR ACCOMPLISHMENTS</p>
+          <h2>Progress</h2>
+          <div class="progress-number"><strong id="progressPercent">0%</strong><span>completed</span></div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+          <p class="progress-caption" id="progressCaption">Let's get started!</p>
+        </section>
+
+        <section class="panel timer-panel" id="focus">
+          <p class="eyebrow">FOCUS MODE</p>
+          <h2>Study timer</h2>
+          <p class="timer-description">A little focus goes a long way.</p>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-controls">
+            <button id="startTimer">Start</button>
+            <button id="resetTimer" class="reset-button">Reset</button>
+          </div>
+          <button id="breakTimer" class="break-button">Take a 5-minute break</button>
+        </section>
+
+        <section class="quote-card">
+          <span>✦ A LITTLE REMINDER</span>
+          <p id="quoteText">"The secret of getting ahead is getting started."</p>
+          <small>— Mark Twain</small>
+        </section>
+      </div>
+    </div>
+
+    <section class="panel settings-panel" id="settings">
+      <p class="eyebrow">MAKE IT YOURS</p>
+      <h2>Choose your background</h2>
+      <p class="subtext">Pick a color that makes your study space feel like yours.</p>
+      <div class="theme-options">
+        <button class="theme-dot" data-theme="cloud" style="--swatch:#F4F7FC" aria-label="Cloud"></button>
+        <button class="theme-dot" data-theme="ocean" style="--swatch:#DCEEFF" aria-label="Ocean"></button>
+        <button class="theme-dot" data-theme="cherry" style="--swatch:#FFE0E0" aria-label="Cherry Red"></button>
+        <button class="theme-dot" data-theme="sakura" style="--swatch:#FFE5EF" aria-label="Sakura"></button>
+        <button class="theme-dot" data-theme="mint" style="--swatch:#DDF5E9" aria-label="Mint"></button>
+        <button class="theme-dot" data-theme="peach" style="--swatch:#FFE8D6" aria-label="Peach"></button>
+        <button class="theme-dot" data-theme="lemon" style="--swatch:#FFF5CC" aria-label="Lemon"></button>
+        <button class="theme-dot" data-theme="sky" style="--swatch:#DDF7FA" aria-label="Sky"></button>
+        <button class="theme-dot" data-theme="midnight" style="--swatch:#20283B" aria-label="Midnight"></button>
+        <button class="theme-dot" data-theme="purple" style="--swatch:#302744" aria-label="Dark Purple"></button>
+        <label class="custom-color">Custom <input type="color" id="customColor" value="#F4F7FC"></label>
+      </div>
+    </section>
+
+    <footer>Made for your next big thing. <span>StudyTrack © 2026</span></footer>
+  </main>
+
+  <div class="modal hidden" id="signInModal">
+    <div class="modal-card">
+      <button class="close-modal" id="closeModal">×</button>
+      <a class="logo" href="#">Study<span>Track</span><b>.</b></a>
+      <h2>Welcome to your study space.</h2>
+      <p>Enter your name to personalize your dashboard.</p>
+      <form id="signInForm">
+        <input id="nameInput" type="text" placeholder="Your name" required>
+        <button class="add-button" type="submit">Continue →</button>
+      </form>
+      <small>This starter version saves your name in this browser. Real accounts need an authentication service.</small>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
